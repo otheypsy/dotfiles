@@ -1,7 +1,18 @@
-﻿
+﻿# ----------------------- #
+# --- Alias Functions --- #
+# ----------------------- #
+
+function pip { python -m pip @args }
+function grep { Select-String @args }
+function .. { Set-Location .. }
+function ... { Set-Location ..\.. }
+function cls { Clear-Host }
+
+
 # ------------------------ #
 # --- Input Components --- #
 # ------------------------ #
+
 function Read-ChoiceInput {
     param (
         [string]$Title = 'Generic choice title',
@@ -70,7 +81,6 @@ function Join-Video {
 # --- yt-dlp --- #
 # -------------- #
 
-
 <#
     .SYNOPSIS
     Download videos using yt-dlp
@@ -131,3 +141,7 @@ function Invoke-YTD {
     yt-dlp $splat -o "$output.$format"
 
 }
+
+Export-ModuleMember -Function pip, grep, .., ..., cls
+Export-ModuleMember -Function Join-Video, Invoke-YTD
+Export-ModuleMember -Alias jvideo, ytd

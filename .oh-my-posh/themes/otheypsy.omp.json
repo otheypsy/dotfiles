@@ -3,44 +3,38 @@
     "final_space": false,
     "cursor_style": "default_blinking",
     "patch_pwsh_bleed": true,
-    "shell_integration": true,
+    "streaming": 100,
     "upgrade": {
         "notice": true,
         "interval": "48h",
         "auto": false,
-        "source": "cdn"
-    },
-    "palette": {
-        "success": "#75b798",
-        "warn": "#ffda6a",
-        "alert": "#da627d",
-        "info": "#6edff6",
-        "purple": "#906cff",
-        "pink": "#ff65b3",
-        "pale_pink": "#ffafcc",
-        "orange": "#ff9248",
-        "dark_green": "#3ec669",
-
-        "yellow": "#e5c07b",
-        "blue": "#61afef",
-        "red": "#e06c75",
-        "green": "#98c379",
-        "magenta": "#c678dd",
-        "cyan": "#56b6c2",
-        "white": "#dcdfe4"
-    },
-    "var": {
-        "ArrowBrackets": {
-            "Left": "\uf47d\uf47d",
-            "Right": "\uf460\uf460"
-        },
-        "Connector": {
-            "Start": "\u256d\u2500\uf192",
-            "Middle": "\u2502",
-            "End": "\u2570\u2500\u2771"
-        }
+        "source": "github"
     },
     "console_title_template": "{{ if .Segments.Project }} {{ .Segments.Project.Name }} {{ else }} {{.Folder}} {{ end }}",
+    "palette": {
+        "purple": "#906cff",
+        "dark": "#111111"
+    },
+    "var": {
+        "Bracket": {
+            "Left": "\u276C\u276C",
+            "Right": "\u276D\u276D"
+        },
+        "PromptArrow": "\uf192 \u276D\u276D\u2771",
+        "Start": "\uf192",
+        "Horizontal": "\u2500",
+        "Vertical": "\u2502",
+        "Arc": {
+            "TopLeft": "\u256D",
+            "TopRight": "\u256E",
+            "BottomLeft": "\u2570",
+            "BottomRight": "\u256F"
+        },
+        "Pill": {
+            "Left": "\ue0b6",
+            "Right": "\ue0b4 "
+        }
+    },
     "blocks": [
         {
             "type": "prompt",
@@ -54,246 +48,417 @@
                 },
                 {
                     "type": "text",
-                    "alias": "ConnectorStart",
                     "style": "plain",
-                    "leading_diamond": " ",
-                    "foreground": "p:red",
                     "foreground_templates": [
-                        "{{ if .Root }}p:red{{ end }}",
+                        "{{ if .Root }}red{{ end }}",
                         "{{ if not .Root }}p:purple{{end }}"
                     ],
-                    "template": "{{ .Var.Connector.Start }}  "
+                    "template": "{{ .Var.Start }} "
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Horizontal }}{{ .Var.Horizontal }}"
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Bracket.Left }} "
                 },
                 {
                     "type": "executiontime",
-                    "style": "plain",
-                    "foreground": "p:red",
-                    "foreground_templates": [
-                        "{{ if eq .Code 0 }}p:success{{ end }}",
-                        "{{ if ne .Code 0 }}p:red{{ end }}"
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background_templates": [
+                        "{{ if eq .Code 0 }}lightGreen{{ end }}",
+                        "{{ if ne .Code 0 }}lightRed{{ end }}"
                     ],
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
                     "options": {
-                        "threshold": 500,
-                        "style": "roundrock",
+                        "style": "round",
                         "always_enabled": true
                     },
-                    "template": "{{ if eq .Code 0 }}\udb86\uded1  {{ else }}\udb86\udee7  {{ end }}{{ .FormattedMs }}"
+                    "template": "{{ if eq .Code 0 }}\udb86\uded1{{ else }}\udb86\udee7{{ end }} {{ .FormattedMs }}"
                 },
                 {
-                    "type": "status",
+                    "type": "sysinfo",
                     "style": "diamond",
-                    "foreground": "p:red",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "foreground_templates": [
-                        "{{ if eq .Code 0 }}p:success{{ end }}",
-                        "{{ if ne .Code 0 }}p:red{{ end }}"
-                    ],
+                    "foreground": "p:dark",
+                    "background": "lightCyan",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
                     "options": {
-                        "always_enabled": true
+                        "precision": 2
                     },
-                    "template": "{{ if eq .Code 0 }}\udb86\ude9a  OK{{ end }}{{ if ne .Code 0 }}\udb86\ude9f  {{ reason .Code }}{{ .Code | hresult }}{{ end }}"
-                },
-                {
-                    "type": "react",
-                    "style": "diamond",
-                    "foreground": "p:pink",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "template": "{{ if not .Error }}\ued46  {{ .Full }}{{ end }}"
-                },
-                {
-                    "type": "yarn",
-                    "style": "diamond",
-                    "foreground": "p:blue",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "options": {
-                        "display_mode": "context",
-                        "fetch_version": true
-                    },
-                    "template": "\ue6a7  {{ .Full }}"
-                },
-                {
-                    "type": "node",
-                    "style": "diamond",
-                    "foreground": "p:green",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "options": {
-                        "display_mode": "context",
-                        "fetch_version": true
-                    },
-                    "template": "\ued0d  {{ .Full }}"
+                    "template": "\uf4bc {{ round .PhysicalPercentUsed .Precision }}%"
                 },
                 {
                     "type": "python",
+                    "cache": {
+                        "duration": "1h",
+                        "strategy": "folder"
+                    },
                     "style": "diamond",
-                    "foreground": "p:blue",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
+                    "foreground": "p:dark",
+                    "background": "lightYellow",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
                     "options": {
                         "display_mode": "context",
                         "fetch_virtual_env": true
                     },
-                    "template": "{{ if .Error }}{{ .Error }}{{ else }}\ue73c  {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}"
+                    "template": "{{ if .Error }}{{ .Error }}{{ else }}\ue73c {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}"
+                },
+                {
+                    "type": "node",
+                    "min_width": 111,
+                    "cache": {
+                        "duration": "1h",
+                        "strategy": "folder"
+                    },
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightYellow",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "options": {
+                        "display_mode": "context",
+                        "fetch_version": true
+                    },
+                    "template": "\ued0d {{ .Major }}.{{ .Minor }}"
+                },
+                {
+                    "type": "yarn",
+                    "min_width": 111,
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightYellow",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "options": {
+                        "display_mode": "context",
+                        "fetch_version": true
+                    },
+                    "template": "\ue6a7 {{ .Full }}"
+                },
+                {
+                    "type": "react",
+                    "min_width": 111,
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightYellow",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "template": "{{ if not .Error }}\udb81\udf08 {{ .Full }}{{ end }}"
                 },
                 {
                     "type": "winget",
+                    "cache": {
+                        "duration": "48h",
+                        "strategy": "session"
+                    },
                     "style": "diamond",
-                    "foreground": "p:orange",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
+                    "foreground": "p:dark",
+                    "background": "lightRed",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "template": "{{ if .Env.WIDE_WINDOW }}{{ if .UpdateCount }}\udb83\udcdc {{ .UpdateCount }}{{ end }}{{ end }}"
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Bracket.Right }}"
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "right",
+            "filler": "<black>{{ if .Root }}<red>{{ end }}{{ .Var.Horizontal }}</></>",
+            "segments": [
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Bracket.Left }} "
+                },
+                {
+                    "type": "time",
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightBlue",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "options": {
+                        "time_format": "03:04pm"
+                    },
+                    "template": "\uf017 {{ .CurrentDate | date .Format }}"
+                },
+                {
+                    "type": "time",
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightBlue",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "options": {
+                        "time_format": "Jan-2"
+                    },
+                    "template": "\ueab0 {{ .CurrentDate | date .Format }}"
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Bracket.Right }}"
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Horizontal }}{{ .Var.Horizontal }}{{ .Var.Arc.TopRight }}"
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "right",
+            "newline": true,
+            "segments": [
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Vertical }}"
+                }
+            ]
+        },
+        {
+            "alignment": "left",
+            "type": "prompt",
+            "newline": true,
+            "segments": [
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Arc.TopLeft }}{{ .Var.Horizontal }}{{ .Var.Horizontal }}{{ .Var.Horizontal }}{{ .Var.Bracket.Left }} "
+                },
+                {
+                    "type": "shell",
+                    "min_width": 90,
                     "cache": {
                         "duration": "48h",
                         "strategy": "device"
                     },
-                    "template": "\udb85\udc64 {{ .UpdateCount }}"
-                }
-            ]
-        },
-        {
-            "alignment": "left",
-            "type": "prompt",
-            "newline": true,
-            "segments": [
-                {
-                    "type": "text",
-                    "alias": "ConnectorMid",
-                    "style": "plain",
-                    "foreground_templates": [
-                        "{{ if .Root }}p:red{{ end }}",
-                        "{{ if not .Root }}p:purple{{end }}"
-                    ],
-                    "template": "{{ .Var.Connector.Middle }}    "
-                },
-                {
-                    "type": "shell",
                     "style": "diamond",
-                    "foreground": "p:red",
-                    "foreground_templates": [
-                        "{{ if .Root }}p:red{{ end }}",
-                        "{{ if not .Root }}p:pale_pink{{end }}"
-                    ],
+                    "foreground": "p:dark",
+                    "background": "lightCyan",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
                     "options": {
                         "mapped_shell_names": {
-                            "pwsh": "\uebc7 ",
-                            "zsh": "\uebca ",
-                            "bash": "\uec71 "
+                            "pwsh": "\uebc7",
+                            "zsh": "\uebca",
+                            "bash": "\uec71"
                         }
                     },
-                    "template": "{{ .Name }} {{ .UserName }}"
-                },
-                {
-                    "type": "time",
-                    "alias": "TimeLocal",
-                    "style": "diamond",
-                    "foreground": "p:info",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "options": {
-                        "time_format": "03:04pm MST"
-                    },
-                    "template": "\uf017  {{ .CurrentDate | date .Format }}"
-                },
-                {
-                    "type": "time",
-                    "alias": "TimeEST",
-                    "style": "diamond",
-                    "foreground": "p:info",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "options": {
-                        "time_format": "03:04pm MST"
-                    },
-                    "template": "\uf017  {{ dateInZone \"03:04pm EST\" .CurrentDate \"EST\" }}"
-                },
-                {
-                    "type": "time",
-                    "alias": "Date",
-                    "style": "diamond",
-                    "foreground": "p:magenta",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "options": {
-                        "time_format": "Mon, Jan 2, 06"
-                    },
-                    "template": "\ueab0  {{ .CurrentDate | date .Format }}"
-                }
-            ]
-        },
-
-        {
-            "alignment": "left",
-            "type": "prompt",
-            "newline": true,
-            "segments": [
-                {
-                    "type": "text",
-                    "alias": "ConnectorMid",
-                    "style": "plain",
-                    "foreground_templates": [
-                        "{{ if .Root }}p:red{{ end }}",
-                        "{{ if not .Root }}p:purple{{end }}"
-                    ],
-                    "template": "{{ .Var.Connector.Middle }}    "
+                    "template": "{{ if .Env.WIDE_WINDOW }}{{ .Name }} {{ .UserName }}{{ end }}"
                 },
                 {
                     "type": "path",
+                    "min_width": 151,
                     "style": "diamond",
-                    "foreground": "p:green",
+                    "foreground": "p:dark",
+                    "background": "lightGreen",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
                     "options": {
                         "style": "agnoster_full"
                     },
-                    "template": "\uf114  {{ .Path }}"
+                    "template": "\uf114  {{ .Path }} "
+                },
+                {
+                    "type": "path",
+                    "max_width": 150,
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightGreen",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "options": {
+                        "style": "agnoster_short",
+                        "hide_root_location": true
+                    },
+                    "template": "\uf114  {{ .Path }} "
+                },
+                {
+                    "type": "git",
+                    "cache": {
+                        "duration": "1h",
+                        "strategy": "folder"
+                    },
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightGreen",
+                    "background_templates": [
+                        "{{ if or (.Working.Changed) (.Staging.Changed) }}lightYellow{{ end }}",
+                        "{{ if gt .Ahead 0 }}red{{ end }}",
+                        "{{ if gt .Behind 0 }}lightGreen{{ end }}"
+                    ],
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "options": {
+                        "branch_template": "{{ trunc 25 .Branch }}"
+                    },
+                    "template": " {{ if .Env.WIDE_WINDOW }}{{ if .UpstreamIcon }}\uf113  {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }} {{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} {{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }}{{ end }}{{ end }} "
+                },
+                {
+                    "type": "git",
+                    "cache": {
+                        "duration": "1h",
+                        "strategy": "folder"
+                    },
+                    "style": "diamond",
+                    "foreground": "p:dark",
+                    "background": "lightGreen",
+                    "background_templates": [
+                        "{{ if or (.Working.Changed) (.Staging.Changed) }}lightYellow{{ end }}",
+                        "{{ if gt .Ahead 0 }}red{{ end }}",
+                        "{{ if gt .Behind 0 }}lightGreen{{ end }}"
+                    ],
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
+                    "options": {
+                        "branch_template": "{{ trunc 25 .Branch }}"
+                    },
+                    "template": "{{ if not .Env.WIDE_WINDOW }}{{ if .UpstreamIcon }}\uf09b {{ .HEAD }}{{ end }}{{ end }}"
                 },
                 {
                     "type": "project",
                     "style": "diamond",
-                    "foreground": "p:pink",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
+                    "foreground": "p:dark",
+                    "background": "lightMagenta",
+                    "leading_diamond": "\ue0b6",
+                    "trailing_diamond": "\ue0b4 ",
                     "options": {
                         "style": "full"
                     },
-                    "template": "{{ if .Name }}\uf427  {{ .Name }}{{ end }}"
+                    "template": "{{ if .Env.WIDE_WINDOW }}{{ if .Name }}\uf427  {{ .Name }}{{ end }}{{ end }}"
                 },
                 {
-                    "type": "git",
-                    "style": "diamond",
-                    "foreground": "p:magenta",
-                    "leading_diamond": "<p:purple>  \uf142  </>",
-                    "options": {
-                        "branch_template": "{{ trunc 25 .Branch }}"
-                    },
+                    "type": "text",
+                    "style": "plain",
                     "foreground_templates": [
-                        "{{ if or (.Working.Changed) (.Staging.Changed) }}p:yellow{{ end }}",
-                        "{{ if gt .Ahead 0 }}p:red{{ end }}",
-                        "{{ if gt .Behind 0 }}p:orange{{ end }}"
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
                     ],
-                    "template": "{{ .UpstreamIcon }}  {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }} {{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} {{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }}"
+                    "template": "{{ .Var.Bracket.Right }}"
                 }
             ]
         },
         {
             "type": "prompt",
-            "newline": true,
-            "alignment": "left",
+            "alignment": "right",
+            "filler": "<black>{{ if .Root }}<red>{{ end }}{{ .Var.Horizontal }}</></>",
             "segments": [
                 {
                     "type": "text",
                     "style": "plain",
-                    "alias": "ConnectorEnd",
                     "foreground_templates": [
-                        "{{ if .Root }}p:red{{ end }}",
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Arc.BottomRight }}"
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "newline": true,
+            "segments": [
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Vertical }}"
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "newline": true,
+            "segments": [
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
+                        "{{ if not .Root }}black{{end }}"
+                    ],
+                    "template": "{{ .Var.Arc.BottomLeft }}{{ .Var.Horizontal }}"
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground_templates": [
+                        "{{ if .Root }}red{{ end }}",
                         "{{ if not .Root }}p:purple{{end }}"
                     ],
-                    "template": "{{ .Var.Connector.End }}  "
+                    "template": "{{ .Var.PromptArrow }}  "
                 }
             ]
         }
     ],
+    "transient_prompt": {
+        "style": "plain",
+        "newline": true,
+        "foreground_templates": [
+            "{{ if .Root }}red{{ end }}",
+            "{{ if not .Root }}p:purple{{end }}"
+        ],
+        "template": "{{ .Var.PromptArrow }}  "
+    },
     "secondary_prompt": {
-        "foreground": "p:purple",
-        "template": "\u2771 "
-    },
-    "valid_line": {
         "style": "plain",
-        "template": "<#3ec669>\u2771 </>"
-    },
-    "error_line": {
-        "style": "plain",
-        "template": "<#ea868f>\u2771 </>"
+        "foreground_templates": [
+            "{{ if .Root }}red{{ end }}",
+            "{{ if not .Root }}p:purple{{end }}"
+        ],
+        "template": "    \u002E\u002E\u002E  "
     },
     "version": 4
 }

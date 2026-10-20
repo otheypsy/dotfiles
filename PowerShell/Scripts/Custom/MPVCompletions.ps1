@@ -118,9 +118,9 @@ function Update-Option($name) {
                     ForEach-Object { $_.matches.Groups[1].Value } |
                         Select-Object -Unique | Sort-Object
 
-            $output = $output | foreach { if ($_ -match "'\w+'") { $_ -replace "'", '' } else { $_ } }
-            $output = $output | foreach { if ($_ -match "^'.+'$") { $_ -replace "'", '' } else { $_ } }
-            $output = $output | foreach { if ($_.Contains(' ') -or $_.Contains('{')) { '"' + $_ + '"' } else { $_ } }
+            $output = $output | ForEach-Object { if ($_ -match "'\w+'") { $_ -replace "'", '' } else { $_ } }
+            $output = $output | ForEach-Object { if ($_ -match "^'.+'$") { $_ -replace "'", '' } else { $_ } }
+            $output = $output | ForEach-Object { if ($_.Contains(' ') -or $_.Contains('{')) { '"' + $_ + '"' } else { $_ } }
 
             if ($output -is [string]) {
                 $output = @($output)
