@@ -32,8 +32,8 @@ $listed = $output -split "\r\n"
 ####################################
 ## -- Get installed extensions -- ##
 ####################################
-$cmd = "code --list-extensions"
-Invoke-Expression $cmd -OutVariable output | Out-Null
+$command = "code --list-extensions"
+Invoke-Expression $command -OutVariable output | Out-Null
 $installed = $output -split "\s"
 
 ###########################
