@@ -10,8 +10,7 @@
 - Outputs a simple text file with each extension ID listed on a separate line
 
 ```powershell
-code
-    --list-extensions > ~/dotfiles/vscode/User/extensions.txt
+code --list-extensions > ~/dotfiles/vscode/User/extensions.txt
 ```
 
 ### Install Extensions Listed in Dotfiles

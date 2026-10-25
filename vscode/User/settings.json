@@ -143,13 +143,12 @@
     "editor.allowVariableFonts": false,
     "editor.codeActionsOnSave": {
         "source.addMissingImports.ts": "explicit",
-        "source.fixAll.eslint": "explicit",
+        "source.organizeImports": "explicit",
+        "source.sortImports": "explicit",
         "source.fixAll.prettier": "explicit",
         "source.fixAll.ruff": "explicit",
         "source.fixAll.shellcheck": "explicit",
-        "source.fixAll.stylelint": "explicit",
-        "source.organizeImports": "explicit",
-        "source.sortImports": "explicit"
+        "source.fixAll.stylelint": "explicit"
     },
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.fontFamily": "Source Code Pro, Space Mono, monospace",
@@ -250,16 +249,17 @@
     "js/ts.validate.enabled": false,
     "json.format.enable": false,
     "json.schemaDownload.trustedDomains": {
-        "https://biomejs.dev/schemas/latest/schema.json": true,
-        "https://developer.microsoft.com/json-schemas/": true,
-        "https://json-schema.org/": true,
-        "https://json.schemastore.org/": true,
-        "https://raw.githubusercontent.com/devcontainers/spec/": true,
-        "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json": true,
-        "https://raw.githubusercontent.com/microsoft/vscode/": true,
         "https://schemastore.azurewebsites.net/": true,
+        "https://raw.githubusercontent.com/microsoft/vscode/": true,
+        "https://raw.githubusercontent.com/devcontainers/spec/": true,
+        "https://www.schemastore.org/": true,
+        "https://json.schemastore.org/": true,
         "https://spec.openapis.org/": true,
-        "https://www.schemastore.org/": true
+        "https://json-schema.org/": true,
+        "https://developer.microsoft.com/json-schemas/": true,
+        "https://biomejs.dev/schemas/latest/schema.json": true,
+        "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json": true,
+        "https://biomejs.dev": true
     },
     "json.schemas": [
         {
@@ -467,5 +467,9 @@
     "merge-conflict.codeLens.enabled": false,
     "js/ts.implementationsCodeLens.showOnAllClassMethods": true,
     "editor.codeLens": false,
-    "js/ts.implementationsCodeLens.showOnInterfaceMethods": true
+    "js/ts.implementationsCodeLens.showOnInterfaceMethods": true,
+    "js/ts.preferences.preferTypeOnlyAutoImports": true,
+    "cSpell.diagnosticLevel": "Warning",
+    "cSpell.maxDuplicateProblems": 10,
+    "cSpell.spellCheckOnlyWorkspaceFiles": true
 }
