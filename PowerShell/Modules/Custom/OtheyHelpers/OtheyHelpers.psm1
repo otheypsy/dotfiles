@@ -53,7 +53,7 @@ function Join-Video {
     $choice = $host.UI.PromptForChoice(
         'Select video format',
         'Enter your choice',
-        [System.Management.Automation.Host.ChoiceDescription[]] @('&mp4', '&mkv'),
+        [System.Management.Automation.Host.ChoiceDescription[]] @('&mp4', 'm&kv'),
         0
     )
 
