@@ -1,11 +1,9 @@
 alexshen.classdiagram-ts
-biomejs.biome
 chanhx.crabviz
 charliermarsh.ruff
 dbaeumer.vscode-eslint
 editorconfig.editorconfig
 esbenp.prettier-vscode
-github.github-vscode-theme
 github.vscode-github-actions
 gruntfuggly.todo-tree
 mhutchie.git-graph
