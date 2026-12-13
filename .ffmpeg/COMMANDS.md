@@ -27,6 +27,16 @@ ffmpeg                `
   "<<output_file>>"
 ```
 
+### Reduce video bitrate and copy audio
+
+```pwsh
+ffmpeg 
+  -i "<<input_file>>"  `
+  -b:v 1M              `
+  -c:a copy            `   
+  "<<output_file>>"
+```
+
 ## Audio Files
 
 ### Resources
